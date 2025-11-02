@@ -1,0 +1,90 @@
+@using TutorChat.Models
+@model List<Lesson>
+
+@{
+    var selectedSubject = ViewBag.Subject as string ?? "Todas";
+    var role = ViewBag.Role as string;
+    var username = ViewBag.Username as string;
+
+    var today = DateTime.Today;
+    var firstDay = new DateTime(today.Year, today.Month, 1);
+    var lastDay = firstDay.AddMonths(1).AddDays(-1);
+    var lessons = string.IsNullOrEmpty(selectedSubject) || selectedSubject == "Todas"
+        ? Model
+        : Model.Where(l => l.Subject == selectedSubject).ToList();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Calendário de Aulas</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+    <style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 0 4px rgba(0,0,0,0.1);
+        }
+
+            .calendar-day.has-lesson {
+                background-color: #3498db;
+                color: white;
+            }
+
+            .calendar-day:hover {
+                background-color: #bdc3c7;
+            }
+    </style>
+</head>
+<body>
+    <div class="calendar-box">
+        <h2>Calendário de Aulas - @selectedSubject</h2>
+
+        <form method="get" action="/Lesson/Calendar">
+            <label>Matéria:</label>
+            <select name="subject">
+                <option value="Todas">Todas</option>
+                <option value="portugues">Português</option>
+                <option value="matematica">Matemática</option>
+                <option value="historia">História</option>
+                <option value="geografia">Geografia</option>
+                <option value="ingles">Inglês</option>
+                <option value="quimica">Química</option>
+                <option value="fisica">Física</option>
+                <option value="educacao-fisica">Educação Física</option>
+                <option value="artes">Artes</option>
+                <option value="filosofia">Filosofia</option>
+                <option value="sociologia">Sociologia</option>
+            </select>
+            <button type="submit" class="btn-auth">Filtrar</button>
+        </form>
+
+        <div class="calendar-grid">
+            @for (var date = firstDay; date <= lastDay; date = date.AddDays(1))
+            {
+                var hasLesson = lessons.Any(l => l.Date.Date == date.Date);
+                <div class="calendar-day @(hasLesson ? "has-lesson" : "")"
+                     onclick="location.href='/Lesson/Add?date=@date.ToString("yyyy-MM-dd")'">
+                    <strong>@date.Day</strong><br />
+                    @(hasLesson ? "Agendado" : "Livre")
+                </div>
+            }
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="/index.html" class="btn-auth">Voltar para o Chat</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,70 +1,72 @@
-﻿<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>TutorChat</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="app">
-        <aside class="sidebar">
-            <h1>TutorChat</h1>
-            <p class="subtitle">Salas por matéria — Professores e Alunos</p>
+﻿    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>TutorChat</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div class="app">
+            <aside class="sidebar">
+                <h1>TutorChat</h1>
+                <p class="subtitle">Salas por matéria — Professores e Alunos</p>
 
-            <label>Seu nome</label>
-            <input id="inputName" placeholder="Seu nome" />
+                <label>Seu nome</label>
+                <input id="inputName" placeholder="Seu nome" />
 
-            <label>Sou</label>
-            <select id="inputRole">
-                <option>Aluno</option>
-                <option>Professor</option>
-            </select>
+                <label>Sou</label>
+                <select id="inputRole">
+                    <option>Aluno</option>
+                    <option>Professor</option>
+                </select>
 
-            <label>Matéria</label>
-            <select id="selectRoom">
-                <option value="portugues">Português</option>
-                <option value="matematica">Matemática</option>
-                <option value="historia">História</option>
-                <option value="geografia">Geografia</option>
-                <option value="ingles">Inglês</option>
-                <option value="quimica">Química</option>
-                <option value="fisica">Física</option>
-                <option value="educacao-fisica">Educação Física</option>
-                <option value="artes">Artes</option>
-                <option value="filosofia">Filosofia</option>
-                <option value="sociologia">Sociologia</option>
-            </select>
+                <label>Matéria</label>
+                <select id="selectRoom">
+                    <option value="portugues">Português</option>
+                    <option value="matematica">Matemática</option>
+                    <option value="historia">História</option>
+                    <option value="geografia">Geografia</option>
+                    <option value="ingles">Inglês</option>
+                    <option value="quimica">Química</option>
+                    <option value="fisica">Física</option>
+                    <option value="educacao-fisica">Educação Física</option>
+                    <option value="artes">Artes</option>
+                    <option value="filosofia">Filosofia</option>
+                    <option value="sociologia">Sociologia</option>
+                </select>
 
-            <button id="btnJoin">Entrar na Sala</button>
-            <button id="btnLeave" class="danger" disabled>Sair</button>
+                <button id="btnJoin">Entrar na Sala</button>
+                <button id="btnLeave" class="danger" disabled>Sair</button>
+                <button id="btnCalendar" class="btn-calendar">Ver Calendário</button>
 
-            <div class="info">
-                <small>Conectado: <span id="connectionState">desconectado</span></small>
-            </div>
 
-            <footer>
-                <small>Feito com ❤️ — TutorChat</small>
-            </footer>
-        </aside>
-
-        <main class="chat-panel">
-            <header class="chat-header">
-                <div>
-                    <h2 id="roomTitle">Nenhuma sala</h2>
-                    <small id="roomSubtitle">Escolha uma sala e clique em Entrar</small>
+                <div class="info">
+                    <small>Conectado: <span id="connectionState">desconectado</span></small>
                 </div>
-            </header>
 
-            <section id="messages" class="messages"></section>
+                <footer>
+                    <small>Feito com ❤️ — TutorChat</small>
+                </footer>
+            </aside>
 
-            <form id="messageForm" class="message-form" onsubmit="return false;">
-                <input id="messageInput" placeholder="Digite sua mensagem e pressione Enter" autocomplete="off" />
-                <button id="sendBtn">Enviar</button>
-            </form>
-        </main>
-    </div>
+            <main class="chat-panel">
+                <header class="chat-header">
+                    <div>
+                        <h2 id="roomTitle">Nenhuma sala</h2>
+                        <small id="roomSubtitle">Escolha uma sala e clique em Entrar</small>
+                    </div>
+                </header>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
-    <script src="js/chat.js"></script>
-</body>
-</html>
+                <section id="messages" class="messages"></section>
+
+                <form id="messageForm" class="message-form" onsubmit="return false;">
+                    <input id="messageInput" placeholder="Digite sua mensagem e pressione Enter" autocomplete="off" />
+                    <button id="sendBtn">Enviar</button>
+                </form>
+            </main>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+        <script src="js/chat.js"></script>
+    </body>
+    </html>

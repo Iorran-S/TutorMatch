@@ -1,0 +1,36 @@
+@{
+    ViewBag.Title = "Registrar";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-box">
+            <h2>Registrar</h2>
+            <form method="post" action="/Account/Register">
+                <input name="username" placeholder="Usuário" />
+                <input name="password" type="password" placeholder="Senha" />
+                <select name="role">
+                    <option value="Aluno">Aluno</option>
+                    <option value="Professor">Professor</option>
+                </select>
+                <button type="submit" class="btn-auth">Registrar</button>
+            </form>
+
+            @if (ViewBag.Message != null)
+            {
+                <p class="auth-message">@ViewBag.Message</p>
+            }
+
+            <p class="auth-link">
+                <a href="/Account/Login">Já tem conta? Entrar</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

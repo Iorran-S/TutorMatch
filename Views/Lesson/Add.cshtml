@@ -1,0 +1,37 @@
+@{
+    ViewBag.Title = "Agendar Aula";
+}
+<link rel="stylesheet" href="~/css/style.css" />
+
+<div class="auth-page">
+    <div class="auth-box">
+        <h2>Agendar Aula</h2>
+        <form method="post" action="/Lesson/Add">
+            <input name="student" placeholder="Aluno" />
+            <input name="teacher" placeholder="Professor" />
+
+            <select name="subject">
+                <option value="portugues">Português</option>
+                <option value="matematica">Matemática</option>
+                <option value="historia">História</option>
+                <option value="geografia">Geografia</option>
+                <option value="ingles">Inglês</option>
+                <option value="quimica">Química</option>
+                <option value="fisica">Física</option>
+                <option value="educacao-fisica">Educação Física</option>
+                <option value="artes">Artes</option>
+                <option value="filosofia">Filosofia</option>
+                <option value="sociologia">Sociologia</option>
+            </select>
+
+            <input name="date" type="date" value="@ViewBag.Date" />
+
+            <select name="criador">
+                <option value="Aluno">Aluno</option>
+                <option value="Professor">Professor</option>
+            </select>
+
+            <button type="submit" class="btn-auth">Agendar</button>
+        </form>
+    </div>
+</div>
